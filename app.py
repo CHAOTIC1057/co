@@ -1,56 +1,47 @@
 import streamlit as st
 
-st.set_page_config(page_title="Corridor of No Return", page_icon="🏛️")
+st.title("Corridor of the Whispering Tomb")
 
-st.title("🏛️ The Corridor of No Return")
+if "stage" not in st.session_state:
+    st.session_state.stage = "start"
 
-st.write("You lead your team into the corridor discovered earlier.")
-st.write("The air is cold and smells faintly of rust.")
-st.write("Your footsteps echo much longer than they should.")
+# ---------- START ----------
+if st.session_state.stage == "start":
+    st.write("You enter a cursed corridor with your team of three explorers.")
+    st.write("The air feels wrong.")
 
-st.write("NPC3 suddenly whispers, 'Look at the floor…'")
+    if st.button("Follow the glowing footprints"):
+        st.session_state.stage = "death1"
 
-st.write("A dark stain stretches across the stone, disappearing into the shadows.")
-st.write("It looks like something was dragged.")
+    if st.button("Open the golden chest"):
+        st.session_state.stage = "treasure1"
 
-choice1 = st.radio(
-    "What will you do?",
-    ("Follow the stain", "Ignore it and move forward")
-)
+    if st.button("Investigate the eerie silence"):
+        st.session_state.stage = "dead_team1"
 
-# ---------- FOLLOW STAIN ----------
 
-if choice1 == "Follow the stain":
+# ---------- DEATH ----------
+elif st.session_state.stage == "death1":
+    st.error("Poison darts fire from the walls. Your team collapses. Game Over 💀")
 
-    st.write("You signal the others to stay quiet and move forward.")
-    st.write("The stain leads to a cracked chamber with a massive hooded statue.")
-    st.write("Its stone eyes seem to watch you.")
 
-    st.write("At the base of the statue are two things:")
-    
-    choice2 = st.radio(
-        "Choose carefully:",
-        ("Take the glowing amulet", "Touch the black liquid pool")
-    )
+# ---------- TREASURE PATH ----------
+elif st.session_state.stage == "treasure1":
+    st.write("Inside the chest you find a glowing gem and a hidden passage.")
 
-    if choice2 == "Take the glowing amulet":
-        st.write("Your fingers close around the amulet.")
-        st.write("For one second, nothing happens.")
-        st.write("Then the statue's eyes ignite with purple fire.")
-        st.write("Stone cracks. The giant moves.")
-        st.error("💀 CURSED GUARDIAN ENDING — You are crushed instantly.")
+    if st.button("Take the spiral staircase"):
+        st.success("You discover a chamber filled with gold. Victory! 💰")
 
-    elif choice2 == "Touch the black liquid pool":
-        st.write("You kneel near the black pool.")
-        st.write("Your reflection does not match your movement.")
-        st.write("Suddenly skeletal hands burst out and grab you.")
-        st.error("💀 CLAIMED BY THE TOMB — Dragged into the abyss.")
+    if st.button("Crawl through the narrow tunnel"):
+        st.error("The tunnel collapses. You are trapped forever. Game Over 💀")
 
-# ---------- IGNORE STAIN ----------
 
-elif choice1 == "Ignore it and move forward":
+# ---------- DEAD TEAM PATH ----------
+elif st.session_state.stage == "dead_team1":
+    st.write("You turn around. Your teammates are gone. Only silence remains.")
 
-    st.write("You decide not to risk it and keep walking.")
-    st.write("The corridor widens into a grand hall.")
-    st.write("At the far end sits a golden chest on a pedestal.")
-    st.success("🏆 SURVIVOR ENDING — You escape with treasure.")
+    if st.button("Run forward blindly"):
+        st.error("Something grabs you in the dark. Game Over 💀")
+
+    if st.button("Light a torch"):
+        st.success("A spirit appears and rewards your courage with treasure. Victory! 💰")
